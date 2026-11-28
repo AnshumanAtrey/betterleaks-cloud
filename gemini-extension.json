@@ -1,0 +1,21 @@
+{
+  "name": "betterleaks-cloud",
+  "version": "0.3.0",
+  "description": "Find leaked API keys and wallet keys in GitHub orgs, repos, PRs, gists and S3 buckets with Betterleaks, the Gitleaks successor. Optional live checks.",
+  "mcpServers": {
+    "betterleaks-cloud": {
+      "httpUrl": "https://mcp.apify.com?tools=anshumanatrey/betterleaks-cloud",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Apify API token",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true,
+      "description": "From Apify Console, Settings, API & Integrations. Runs bill to this account."
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 [![Run on Apify](https://img.shields.io/badge/Run%20on-Apify-246DFF?style=for-the-badge)](https://apify.com/anshumanatrey/betterleaks-cloud) [![Add to Claude](https://img.shields.io/badge/Add%20to-Claude-D97757?style=for-the-badge)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Betterleaks%20Cloud&connectorUrl=https%3A%2F%2Fmcp.apify.com%3Ftools%3Danshumanatrey%2Fbetterleaks-cloud) [![API examples](https://img.shields.io/badge/API-examples-24292F?style=for-the-badge)](examples)
 
 This repo is the public home of the [Betterleaks Cloud - GitHub & S3 Secret Scanner](https://apify.com/anshumanatrey/betterleaks-cloud) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
+In Gemini CLI: `gemini extensions install https://github.com/AnshumanAtrey/betterleaks-cloud` (asks for your Apify API token).
 
 Cloud-hosted [Betterleaks](https://github.com/betterleaks/betterleaks) v1.3.1 for hunting leaked API keys, wallet private keys, and credentials anywhere on GitHub, in cloned git repos, or in S3 / R2 / MinIO buckets. Optional live validation probes each detected secret against the vendor API to flag which ones are still active.
 
@@ -59,6 +60,16 @@ Pay-per-event:
 - $0.01 per finding pushed to the dataset
 - $0.30 per **live-validated** secret (only when validation is on AND status returns `valid`)
 - $0.005 per Code Search query (only in `global_github` mode)
+
+On paid Apify plans the Store discount lowers every usage price; the start fee stays the same:
+
+| Event | Free and Starter plans | Scale plan | Business plan and above |
+|---|---|---|---|
+| Actor start | $0.05 | $0.05 | $0.05 |
+| Per repo scanned | $0.05 | $0.045 | $0.04 |
+| Per finding | $0.01 | $0.009 | $0.008 |
+| Per live-validated secret | $0.30 | $0.27 | $0.24 |
+| Per Code Search query | $0.005 | $0.0045 | $0.004 |
 
 Typical scans:
 
