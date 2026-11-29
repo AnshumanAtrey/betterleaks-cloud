@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "betterleaks-cloud": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=anshumanatrey/betterleaks-cloud"
+    }
+  }
+}
