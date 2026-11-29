@@ -1,6 +1,6 @@
 ---
 name: betterleaks-cloud
-description: Use when the user wants to scan GitHub repos and S3, R2 or MinIO buckets for leaked secrets. Runs the Betterleaks Cloud - GitHub & S3 Secret Scanner Apify actor through its MCP server: confirm the inputs, make one run, then fetch and show every row.
+description: "Use when the user wants to scan GitHub repos and S3, R2 or MinIO buckets for leaked secrets. Runs the Betterleaks Cloud - GitHub & S3 Secret Scanner Apify actor through its MCP server: confirm the inputs, make one run, then fetch and show every row."
 ---
 
 # Betterleaks Cloud - GitHub & S3 Secret Scanner
