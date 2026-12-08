@@ -5,7 +5,7 @@
 This repo is the public home of the [Betterleaks Cloud - GitHub & S3 Secret Scanner](https://apify.com/anshumanatrey/betterleaks-cloud?fpr=free-access) actor on Apify: its docs, API examples in [`examples/`](examples), MCP setup and issues. The actor runs on Apify; its source code is private.
 In Gemini CLI: `gemini extensions install https://github.com/AnshumanAtrey/betterleaks-cloud` (asks for your Apify API token). Links to apify.com on this page carry a referral code that credits the author.
 
-Cloud-hosted [Betterleaks](https://github.com/betterleaks/betterleaks) v1.3.1 for hunting leaked API keys, wallet private keys, and credentials anywhere on GitHub, in cloned git repos, or in S3 / R2 / MinIO buckets. Optional live validation probes each detected secret against the vendor API to flag which ones are still active.
+Cloud-hosted [Betterleaks](https://github.com/betterleaks/betterleaks) v1.10.1 for hunting leaked API keys, wallet private keys, and credentials anywhere on GitHub, in cloned git repos, or in S3 / R2 / MinIO buckets. Optional live validation probes each detected secret against the vendor API to flag which ones are still active.
 
 Available as an [Apify Actor](https://apify.com/anshumanatrey/betterleaks-cloud?fpr=free-access). $0.05 start + $0.05 per repo scanned + $0.30 per live-validated key, each 10% less on Apify's Scale plan and 20% less on Business (the start fee excepted). No install, no CLI, flat JSON output.
 
@@ -66,7 +66,7 @@ Scans a GitHub org, user, repo, pull request, issue, gist, action workflow, or S
 
 | | gitleaks-cloud | betterleaks-cloud (this) |
 |---|---|---|
-| Engine | Gitleaks 8.x | Betterleaks 1.3.1 (Gitleaks successor) |
+| Engine | Gitleaks 8.x | Betterleaks 1.10.1 (Gitleaks successor) |
 | Live validation | not supported | yes (opt-in) |
 | Source types | github + git only | github, git, s3, dir, stdin, global_github |
 | Pricing | $0.01 + $0.02 per repo | $0.05 + $0.05 per repo + $0.30 per live-validated key |
@@ -152,7 +152,7 @@ Output fields:
 - `ValidationReason`: human-readable why
 - `ValidationMeta`: vendor-specific metadata. For a GitHub PAT, this includes `username`, `name`, and granted `scopes`. For Stripe, the test/live mode + account info.
 
-Note: validation only fires for rules that ship with a `validate` CEL clause in their TOML. Not every detected secret type has one (the upstream rule set is expanding over time).
+Note: validation only fires for rules that ship with a `validate` expression in their TOML. Not every detected secret type has one (the upstream rule set is expanding over time).
 
 You can also tune validation behavior:
 - `validation_timeout` (per-request HTTP timeout)
@@ -160,7 +160,7 @@ You can also tune validation behavior:
 - `validation_status` (filter output to only certain statuses)
 - `validation_debug` (include raw HTTP response in `ValidationMeta`)
 - `validation_extract_empty` (include validator outputs even when empty)
-- `validation_env_vars` (expose extra env vars to CEL validators)
+- `validation_env_vars` (expose extra env vars to the validation expressions)
 
 ## Can I use a custom detection rule?
 
@@ -221,7 +221,7 @@ The dataset has two pre-configured views:
 
 ## How accurate is it?
 
-Based on the underlying Betterleaks 1.3.1 rule set (200+ detectors), plus the upstream's BPE-tokenization based false-positive filter and CEL-based contextual filters. Compute usage observed in real test runs:
+Based on the underlying Betterleaks 1.10.1 rule set (466 detectors, 229 of them with live validation), plus the upstream's BPE-tokenization based false-positive filter and its expression-based contextual filters. Compute usage observed in real test runs:
 
 - Single small repo scan: ~7 seconds, 0.0084 compute units
 - Scan of `anshumanatrey/*` (~30 repos): ~134 seconds, 0.1491 compute units, 735 findings
@@ -251,7 +251,7 @@ Based on the underlying Betterleaks 1.3.1 rule set (200+ detectors), plus the up
 
 ## Limitations
 
-- Per-CEL-rule validation: only rules with a `validate` clause actually probe live. Not every secret type has one yet.
+- Per-rule validation: only rules with a `validate` clause actually probe live. Not every secret type has one yet.
 - `global_github` mode requires a GitHub PAT (Code Search is auth-only).
 - `dir` mode requires the source to be a downloadable tarball URL, not a local file.
 - Apify run timeout caps individual scans at 30 minutes per subprocess. For org scans larger than 200 repos, split into multiple runs.
